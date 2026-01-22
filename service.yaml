@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: petittp-api-service
+spec:
+  type: NodePort
+  selector:
+    # Le label doit correspondre à celui du Pod, donc ajoutons un label dans le Pod si besoin
+    app: petittp-api
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+      nodePort: 30080

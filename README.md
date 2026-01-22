@@ -1,3 +1,75 @@
+# Exemple de capture d'écran des images Docker
+
+Pour illustrer la construction des images Docker du projet, vous pouvez ajouter une capture d'écran de la commande suivante exécutée dans un terminal :
+
+```bash
+docker images
+```
+
+Enregistrez la capture dans le dossier `images/` du projet, par exemple sous le nom `docker-images.png`.
+
+Insérez ensuite l'image dans le README :
+
+![Images Docker](./images/docker-images.png)
+
+*Remplacez ce fichier par votre propre capture d'écran pour prouver la bonne construction des images Docker du projet.*
+# Présentation et explication du projet
+
+## Fonctionnement global de l'application
+
+L'application est composée de deux services principaux :
+
+- **API Flask** (dossier `api/`) :
+    - Fournit des endpoints REST (ex : `/health`, `/hello`).
+    - Conteneurisée via un `Dockerfile` dédié.
+    - Exposée sur le port 8080 du conteneur.
+
+- **Site statique** (dossier `site/`) :
+    - Servi par Nginx, il propose une interface web minimale.
+    - Conteneurisé via un `Dockerfile` dédié.
+    - Exposé sur le port 80 du conteneur (redirigé sur 8081 côté hôte).
+
+### Orchestration et interaction des services
+
+Chaque service possède son propre fichier `Dockerfile` :
+- Le dossier `api/` contient un `Dockerfile` qui définit comment construire l’image de l’API Flask (installation de Python, des dépendances, copie du code, etc.).
+- Le dossier `site/` contient un `Dockerfile` qui définit comment construire l’image du site statique (installation de Nginx, copie des fichiers HTML, configuration, etc.).
+
+Le fichier racine `docker-compose.yml` orchestre ces deux services :
+- Il indique à Docker Compose de construire chaque image à partir du `Dockerfile` correspondant.
+- Il définit les ports à exposer pour chaque service : l’API Flask est accessible sur le port 8080 de la machine hôte, le site statique sur le port 8081.
+- Il place les deux conteneurs sur le même réseau interne, ce qui permet au site d’accéder à l’API via le nom du service (par exemple, `http://api:8080/hello`).
+
+Quand vous lancez la commande :
+
+```bash
+docker-compose up --build
+```
+
+Docker Compose va :
+1. Lire le `docker-compose.yml` pour savoir quels services lancer.
+2. Construire chaque image à partir de son `Dockerfile` si elle n’existe pas déjà.
+3. Créer un réseau interne pour que les conteneurs puissent communiquer facilement.
+4. Démarrer les deux conteneurs, chacun avec son propre environnement isolé.
+5. Gérer les logs, l’arrêt et le redémarrage des services de façon centralisée.
+
+Ainsi, l’architecture permet de séparer clairement les responsabilités : chaque service est indépendant, mais ils peuvent communiquer grâce au réseau Docker. Cela facilite la maintenance, les tests, et le déploiement sur d’autres environnements (comme Kubernetes, pour lequel des fichiers de configuration sont aussi fournis dans le projet).
+
+Ce dépôt répond au sujet suivant : réaliser une mini application composée de plusieurs services, en utilisant la conteneurisation (Docker) et un orchestrateur (Docker Compose et/ou Kubernetes). Le sujet est libre, et chaque service peut être développé dans le langage de programmation de notre choix. L'objectif principal est de démontrer la maîtrise des technologies de conteneurisation et d'orchestration, plus que la complexité fonctionnelle de l'application.
+
+Dans ce projet, nous avons choisi de :
+- Créer une API en Python (Flask) pour exposer des endpoints simples (vérification de santé, message Hello World, etc.)
+- Déployer un site statique (Nginx) pour servir une interface utilisateur minimale
+- Conteneuriser chaque service avec Docker
+- Orchestrer le tout avec Docker Compose (et fournir des fichiers pour Kubernetes)
+- Mettre en place des tests unitaires (Pytest) et des tests end-to-end (Jest)
+- Automatiser le déploiement via GitHub Actions, avec publication sur Docker Hub et déploiement sur une VM Azure
+
+Le README détaille les étapes pour installer, tester, conteneuriser et déployer l'application, conformément aux attentes du sujet. Des copies d'écran et des preuves de fonctionnement sont également fournies.
+
+Ce projet a été réalisé en autonomie (bonus individuel), et le dépôt contient toutes les informations nécessaires pour la reproduction et l'évaluation.
+
+
 # Commandes faites pour lancer l'appli 
 ## par *Cédric HU*
 
